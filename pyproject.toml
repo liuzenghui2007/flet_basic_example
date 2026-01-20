@@ -1,0 +1,21 @@
+[project]
+name = "play"
+version = "0.1.0"
+description = "Flet 综合功能演示应用 - 展示 Flet 框架的各种核心功能和最佳实践"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"},
+]
+keywords = ["flet", "gui", "python", "demo", "charts", "matplotlib"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "flet[all]>=0.80.2",
+    "flet-charts>=0.1.0",
+    "matplotlib>=3.7.0",
+]
