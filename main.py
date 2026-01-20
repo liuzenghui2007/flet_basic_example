@@ -336,8 +336,51 @@ def main(page: ft.Page):
         charts_content.append(ft.Divider())
         
         if CHARTS_AVAILABLE:
-            # 配置 matplotlib 支持中文
-            plt.rcParams['font.sans-serif'] = ['SimHei', 'DejaVu Sans', 'Arial Unicode MS', 'sans-serif']
+            # 自动检测和配置 matplotlib 中文字体支持
+            # Ubuntu 等 Linux 发行版默认不包含中文字体，需要手动安装
+            import matplotlib.font_manager as fm
+            
+            # 常见的中文字体名称（按优先级排序）
+            chinese_font_candidates = [
+                'SimHei', 'Microsoft YaHei', 'SimSun',  # Windows 常见字体
+                'WenQuanYi Micro Hei', 'WenQuanYi Zen Hei',  # Linux 常见字体
+                'Noto Sans CJK SC', 'Noto Sans CJK TC',  # Google Noto 字体
+                'Source Han Sans SC', 'Source Han Sans CN',  # Adobe 思源黑体
+                'Droid Sans Fallback',  # Android 字体
+                'AR PL UMing CN', 'AR PL UKai CN',  # 文鼎字体
+            ]
+            
+            # 检测系统中可用的中文字体
+            available_fonts = [f.name for f in fm.fontManager.ttflist]
+            detected_chinese_font = None
+            
+            for candidate in chinese_font_candidates:
+                if candidate in available_fonts:
+                    detected_chinese_font = candidate
+                    break
+            
+            # 配置字体：优先使用检测到的中文字体，否则使用回退方案
+            if detected_chinese_font:
+                plt.rcParams['font.sans-serif'] = [detected_chinese_font] + ['DejaVu Sans', 'sans-serif']
+            else:
+                # 如果没有找到中文字体，使用默认字体（会显示警告但不影响功能）
+                plt.rcParams['font.sans-serif'] = ['DejaVu Sans', 'Arial Unicode MS', 'sans-serif']
+                # 添加提示信息到图表内容中
+                charts_content.append(ft.Container(
+                    content=ft.Column([
+                        ft.Text("⚠️ 中文字体提示", size=16, weight=ft.FontWeight.BOLD, color=ft.Colors.ORANGE_700),
+                        ft.Text("系统未检测到中文字体，图表中的中文标签可能无法正确显示。", size=12),
+                        ft.Text("解决方案：", size=12, weight=ft.FontWeight.BOLD),
+                        ft.Text("Ubuntu/Debian: sudo apt-get install fonts-noto-cjk", size=11, color=ft.Colors.GREY_700),
+                        ft.Text("或: sudo apt-get install fonts-wqy-microhei fonts-wqy-zenhei", size=11, color=ft.Colors.GREY_700),
+                    ], spacing=5),
+                    padding=15,
+                    bgcolor=ft.Colors.ORANGE_50,
+                    border_radius=5,
+                    border=ft.border.Border.all(1, ft.Colors.ORANGE_200),
+                ))
+                charts_content.append(ft.Divider(height=1))
+            
             plt.rcParams['axes.unicode_minus'] = False  # 解决负号显示问题
             
             # 使用第三方图表库

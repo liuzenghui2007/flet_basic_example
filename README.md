@@ -131,10 +131,45 @@ play/
 
 ### 中文字体支持
 
-图表中的中文标签需要系统安装中文字体。如果遇到字体警告，可以：
+#### 为什么 Ubuntu 找不到中文字体？
 
-1. 安装中文字体（如 SimHei、Arial Unicode MS）
-2. 或修改代码中的字体配置（`main.py` 第 340 行）
+**Ubuntu 等 Linux 发行版默认不包含中文字体**，这是正常的设计选择，因为：
+
+1. **减小系统体积**：中文字体文件较大，默认不安装可以减小系统镜像大小
+2. **按需安装**：用户可以根据需要安装特定语言的字体
+3. **国际化考虑**：系统支持多语言，但不会预装所有语言字体
+
+#### 解决方案
+
+**方法 1：安装 Noto 字体（推荐）**
+```bash
+sudo apt-get update
+sudo apt-get install fonts-noto-cjk
+```
+
+**方法 2：安装文泉驿字体**
+```bash
+sudo apt-get install fonts-wqy-microhei fonts-wqy-zenhei
+```
+
+**方法 3：安装思源黑体（Adobe）**
+```bash
+sudo apt-get install fonts-adobe-source-han-sans-cn
+```
+
+安装后，**重启应用**即可看到中文正常显示。
+
+#### 自动检测
+
+应用会自动检测系统中可用的中文字体，按以下优先级使用：
+
+1. Windows 字体：SimHei、Microsoft YaHei、SimSun
+2. Linux 字体：WenQuanYi Micro Hei、WenQuanYi Zen Hei
+3. Noto 字体：Noto Sans CJK SC/TC
+4. 思源黑体：Source Han Sans SC/CN
+5. 其他：Droid Sans Fallback、AR PL UMing CN 等
+
+如果没有检测到中文字体，应用会在图表页面显示安装提示。
 
 ### 错误处理
 
@@ -162,7 +197,11 @@ play/
 ## 📝 已知问题
 
 1. **中文字体警告**: 如果系统没有中文字体，matplotlib 会显示字体缺失警告，但不影响功能
+   - **原因**: Ubuntu 等 Linux 发行版默认不包含中文字体（这是正常的设计选择）
+   - **解决**: 安装中文字体，详见 [FONT_SETUP.md](FONT_SETUP.md)
 2. **关闭时的错误**: 应用关闭时可能显示一些后台任务错误，这是正常的清理行为
+
+详细的中文字体配置说明请参考 [FONT_SETUP.md](FONT_SETUP.md)
 
 ## 🤝 贡献
 
